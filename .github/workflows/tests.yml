@@ -1,0 +1,27 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Start server
+        run: |
+          node server/index.js &
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:8787/api/health > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+
+      - name: End-to-end self test
+        run: node server/test_client.mjs

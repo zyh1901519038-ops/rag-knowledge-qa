@@ -1,5 +1,7 @@
 # RAG 知识库问答（React + TypeScript / Node.js）
 
+[![tests](https://github.com/zyh1901519038-ops/rag-knowledge-qa/actions/workflows/tests.yml/badge.svg)](https://github.com/zyh1901519038-ops/rag-knowledge-qa/actions/workflows/tests.yml)
+
 完整链路：**上传文档 → 分段（带重叠）→ 向量化 → 相似度检索 top-k → 拼接上下文 → 流式回答 → 展示引用来源**。
 
 > **服务端零依赖**（只用 node 内置模块），**没有 API key 也能跑通全链路**（本地哈希向量 + 离线兜底回答）。
