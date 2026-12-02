@@ -8,6 +8,26 @@ app_port: 7860
 
 面向技术文档的问答、检索调试和离线评测工作台。启动后可直接查询 RK3568 Linux 驱动排障、Coding Agent 运行时、微服务网关 SLA 三套预置资料。
 
+## 界面预览
+
+### 1. 智能问答工作台与检索链路 X 光透视
+
+精确错误码流式问答、内联 `[1]` 引用高亮回溯原文，以及右侧 BM25 / Vector / RRF / Rerank 分阶段耗时、排名与重排特征分拆。
+
+![智能问答工作台与检索 X 光透视](docs/screenshots/01-chat-xray.png)
+
+### 2. 知识库管理与结构感知切分预览
+
+预置知识库只读保护、自定义文档上传前切分参数调节，以及按标题层级、行号、字符区间与重叠窗口展示的 chunk 列表。
+
+![知识库管理与切分预览](docs/screenshots/02-knowledge-chunks.png)
+
+### 3. Eval 4 策略评测对比看板
+
+Vector-only、BM25-only、Hybrid RRF、Hybrid + Rerank 四策略核心质量指标 SVG 柱状图、P50/P95 检索延迟分布与逐题 Bad-case 透视。
+
+![Eval 4 策略评测对比看板](docs/screenshots/03-eval-dashboard.png)
+
 ## 从一个错误码开始
 
 1. 在问答工作台输入 `ERR_RK3568_I2C_NACK_0x12`。打开首条引用，查看命中的文档片段和位置。
