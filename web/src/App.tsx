@@ -1,174 +1,131 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import {
+  clearByokConfig,
+  getDemoStatus,
+  getHealth,
+  listDocuments,
+  loadByokConfig,
+  saveByokConfig,
+  type ByokConfig,
+} from "./api/client";
+import type { DemoStatusResponse, DocumentRecord, HealthResponse } from "./types/api";
+import { ByokModal } from "./components/ByokModal";
+import { DemoBanner } from "./components/DemoBanner";
+import { Navbar, type ActiveTab } from "./components/Navbar";
+import { ChatWorkbench } from "./pages/ChatWorkbench";
+import { KnowledgeBase } from "./pages/KnowledgeBase";
+import { EvalDashboard } from "./pages/EvalDashboard";
 
-const API = import.meta.env.VITE_API_BASE ?? "http://localhost:8787";
+const THEME_STORAGE_KEY = "b2_hybrid_rag_theme";
 
-type Citation = { docName: string; seq: number; text: string; score: number };
-type Msg = { role: "user" | "assistant"; content: string; citations?: Citation[] };
+function getInitialTheme(): "dark" | "light" {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    // Ignore storage errors
+  }
+  return "dark";
+}
 
 export default function App() {
-  const [docs, setDocs] = useState<{ id: number; name: string; chunks: number }[]>([]);
-  const [messages, setMessages] = useState<Msg[]>([]);
-  const [question, setQuestion] = useState("");
-  const [streaming, setStreaming] = useState(false);
-  const [health, setHealth] = useState<{ embedding: string; llm: string } | null>(null);
-  const [error, setError] = useState("");
-  const esRef = useRef<EventSource | null>(null);
-  const bottomRef = useRef<HTMLDivElement | null>(null);
-
-  const refreshDocs = () =>
-    fetch(`${API}/api/docs`)
-      .then((r) => r.json())
-      .then((d) => setDocs(d.docs ?? []))
-      .catch(() => setError("连不上后端，确认 node index.js 已启动"));
+  const [activeTab, setActiveTab] = useState<ActiveTab>("chat");
+  const [theme, setTheme] = useState<"dark" | "light">(getInitialTheme);
+  const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [demoStatus, setDemoStatus] = useState<DemoStatusResponse | null>(null);
+  const [docs, setDocs] = useState<DocumentRecord[]>([]);
+  const [byok, setByok] = useState<ByokConfig>(() => loadByokConfig());
+  const [byokModalOpen, setByokModalOpen] = useState(false);
 
   useEffect(() => {
-    fetch(`${API}/api/health`).then((r) => r.json()).then(setHealth).catch(() => {});
-    refreshDocs();
-    return () => esRef.current?.close();
+    const root = document.documentElement;
+    if (theme === "dark") {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore
+    }
+  }, [theme]);
+
+  const refreshGlobalState = useCallback(async () => {
+    const [hRes, dRes, docsRes] = await Promise.allSettled([
+      getHealth(),
+      getDemoStatus(),
+      listDocuments(),
+    ]);
+    if (hRes.status === "fulfilled") setHealth(hRes.value);
+    if (dRes.status === "fulfilled") setDemoStatus(dRes.value);
+    if (docsRes.status === "fulfilled") setDocs(docsRes.value);
   }, []);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+    refreshGlobalState();
+  }, [refreshGlobalState]);
 
-  async function upload(file: File) {
-    setError("");
-    const text = await file.text();
-    const res = await fetch(`${API}/api/upload`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: file.name, text }),
-    });
-    const json = await res.json();
-    if (!res.ok) setError(json.error ?? "上传失败");
-    else {
-      setError("");
-      refreshDocs();
-    }
-  }
+  const hasByok = Boolean(byok.apiKey.trim());
 
-  function ask() {
-    const q = question.trim();
-    if (!q || streaming) return;
-    setError("");
-    setQuestion("");
-    setStreaming(true);
-    setMessages((m) => [...m, { role: "user", content: q }, { role: "assistant", content: "" }]);
+  const handleSaveByok = (cfg: ByokConfig) => {
+    saveByokConfig(cfg);
+    setByok(cfg);
+  };
 
-    // SSE：浏览器原生 EventSource，只能 GET，所以走后端 /api/ask/stream
-    const es = new EventSource(`${API}/api/ask/stream?sessionId=web&question=${encodeURIComponent(q)}`);
-    esRef.current = es;
-
-    const append = (text: string) =>
-      setMessages((m) => {
-        const copy = [...m];
-        copy[copy.length - 1] = { ...copy[copy.length - 1], content: copy[copy.length - 1].content + text };
-        return copy;
-      });
-
-    es.addEventListener("citations", (e) => {
-      const cites = JSON.parse((e as MessageEvent).data) as Citation[];
-      setMessages((m) => {
-        const copy = [...m];
-        copy[copy.length - 1] = { ...copy[copy.length - 1], citations: cites };
-        return copy;
-      });
-    });
-
-    es.addEventListener("delta", (e) => {
-      append((JSON.parse((e as MessageEvent).data) as { text: string }).text);
-    });
-
-    es.addEventListener("done", () => {
-      setStreaming(false);
-      es.close();
-    });
-
-    es.addEventListener("error", () => {
-      // 浏览器在连接异常时也会触发 error，避免误报
-      if (es.readyState === EventSource.CLOSED) {
-        setStreaming(false);
-        setError("流式连接中断");
-      }
-    });
-  }
+  const handleClearByok = () => {
+    clearByokConfig();
+    setByok({ apiKey: "", baseUrl: "", model: "" });
+  };
 
   return (
-    <div className="wrap">
-      <header>
-        <h1>知识库问答</h1>
-        {health && (
-          <div className={`badges ${health.llm === "offline" ? "warn" : ""}`}>
-            <span>向量：{health.embedding === "hash" ? "本地哈希（演示）" : "API"}</span>
-            <span>模型：{health.llm === "offline" ? "离线兜底" : "API"}</span>
-          </div>
-        )}
-      </header>
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <Navbar
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        health={health}
+        demoStatus={demoStatus}
+        hasByok={hasByok}
+        onOpenByok={() => setByokModalOpen(true)}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+      />
 
-      <section className="panels">
-        <div className="card">
-          <h2>1. 上传文档</h2>
-          <input
-            type="file"
-            accept=".txt,.md,.csv,.json"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) upload(f);
+      <DemoBanner
+        status={demoStatus}
+        hasByok={hasByok}
+        onOpenByok={() => setByokModalOpen(true)}
+      />
+
+      <div className="min-h-[calc(100vh-56px)]">
+        {activeTab === "chat" && (
+          <ChatWorkbench
+            docs={docs}
+            byok={byok}
+            onAfterChat={() => {
+              getDemoStatus()
+                .then(setDemoStatus)
+                .catch(() => {});
             }}
           />
-          <p className="hint">支持 .txt / .md / .csv / .json（纯文本）</p>
-          <h2>已入库 {docs.length} 个</h2>
-          <ul className="docs">
-            {docs.map((d) => (
-              <li key={d.id}>
-                {d.name} <em>{d.chunks} 块</em>
-              </li>
-            ))}
-            {!docs.length && <li className="empty">还没有文档</li>}
-          </ul>
-        </div>
+        )}
+        {activeTab === "kb" && (
+          <KnowledgeBase
+            docs={docs}
+            demoStatus={demoStatus}
+            onRefresh={refreshGlobalState}
+          />
+        )}
+        {activeTab === "eval" && <EvalDashboard />}
+      </div>
 
-        <div className="card chat">
-          <h2>2. 提问</h2>
-          <div className="msgs">
-            {messages.map((m, i) => (
-              <div key={i} className={`msg ${m.role}`}>
-                <div className="who">{m.role === "user" ? "我" : "助手"}</div>
-                <div className="text">{m.content || (streaming && i === messages.length - 1 ? "…" : "")}</div>
-                {m.citations && m.citations.length > 0 && (
-                  <details className="cites">
-                    <summary>引用 {m.citations.length} 条</summary>
-                    {m.citations.map((c, j) => (
-                      <div key={j} className="cite">
-                        <b>[{j + 1}]</b> {c.docName} 第 {c.seq + 1} 块 · 相似度 {c.score}
-                        <div className="cite-text">{c.text.slice(0, 160)}…</div>
-                      </div>
-                    ))}
-                  </details>
-                )}
-              </div>
-            ))}
-            <div ref={bottomRef} />
-          </div>
-
-          <div className="input-row">
-            <textarea
-              value={question}
-              placeholder="例如：内核怎么把数据传给用户态？"
-              onChange={(e) => setQuestion(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask();
-              }}
-            />
-            <button onClick={ask} disabled={streaming || !question.trim()}>
-              {streaming ? "生成中…" : "提问"}
-            </button>
-          </div>
-          <p className="hint">Ctrl / ⌘ + Enter 发送</p>
-        </div>
-      </section>
-
-      {error && <div className="error">{error}</div>}
+      <ByokModal
+        open={byokModalOpen}
+        config={byok}
+        onSave={handleSaveByok}
+        onClear={handleClearByok}
+        onClose={() => setByokModalOpen(false)}
+      />
     </div>
   );
 }
