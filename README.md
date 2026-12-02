@@ -1,7 +1,11 @@
 ---
 title: Hybrid RAG Workbench
+emoji: 🔍
+colorFrom: indigo
+colorTo: cyan
 sdk: docker
 app_port: 7860
+pinned: false
 ---
 
 # Hybrid RAG 知识库与检索调试工作台
