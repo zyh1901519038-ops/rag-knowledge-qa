@@ -339,20 +339,20 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
   };
 
   return (
-    <div className="mx-auto grid h-[calc(100vh-56px)] max-w-[1600px] grid-cols-1 gap-4 p-4 lg:grid-cols-[290px_minmax(0,1fr)_380px]">
-      {/* Left Sidebar: Examples, Doc Filter, Retrieval Tuning */}
-      <aside className="flex flex-col gap-3 overflow-y-auto pr-0.5">
+    <div className="mx-auto grid h-[calc(100vh-88px)] max-w-[1600px] grid-cols-1 gap-4 px-5 py-4 lg:grid-cols-[288px_minmax(0,1fr)_390px]">
+      {/* Left Sidebar: Examples, Retrieval Tuning, Doc Filter */}
+      <aside className="flex flex-col gap-3.5 overflow-y-auto pr-0.5">
         {/* Example Questions */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
-          <div className="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-slate-100">
-            <Sparkles className="h-3.5 w-3.5 text-indigo-500" />
+        <section className="rounded-lg border border-zinc-200/90 bg-white p-3.5 dark:border-zinc-800/90 dark:bg-[#111113]">
+          <div className="mb-3 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
+            <Sparkles className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
             一键示例问题
           </div>
           <div className="space-y-3">
             {EXAMPLE_GROUPS.map((group) => (
               <div key={group.title}>
-                <div className="mb-1 flex items-center justify-between text-[11px]">
-                  <span className="font-semibold text-slate-700 dark:text-slate-300">
+                <div className="mb-1.5 flex items-center justify-between text-[11px]">
+                  <span className="font-medium text-zinc-700 dark:text-zinc-300">
                     {group.title}
                   </span>
                   <span className={`font-mono text-[10px] ${group.color}`}>{group.badge}</span>
@@ -364,7 +364,7 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                       type="button"
                       disabled={streaming}
                       onClick={() => handleSend(q)}
-                      className="w-full rounded-lg border border-slate-200/80 bg-slate-50/80 px-2.5 py-1.5 text-left text-[11px] leading-snug text-slate-700 transition-colors hover:border-indigo-400 hover:bg-indigo-50/50 hover:text-indigo-700 disabled:opacity-50 dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-300 dark:hover:border-indigo-500/50 dark:hover:text-indigo-300"
+                      className="w-full rounded-md border border-zinc-200/80 bg-zinc-50/70 px-2.5 py-1.5 text-left text-[11.5px] leading-snug text-zinc-700 transition-colors hover:border-indigo-500/40 hover:bg-indigo-500/5 hover:text-zinc-950 disabled:opacity-50 dark:border-zinc-800/90 dark:bg-[#09090B]/60 dark:text-zinc-300 dark:hover:border-indigo-400/40 dark:hover:text-zinc-100"
                     >
                       {q}
                     </button>
@@ -376,17 +376,17 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
         </section>
 
         {/* Retrieval Parameters */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
-          <div className="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-slate-100">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-indigo-500" />
+        <section className="rounded-lg border border-zinc-200/90 bg-white p-3.5 dark:border-zinc-800/90 dark:bg-[#111113]">
+          <div className="mb-3 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
             检索策略与实时调参
           </div>
 
-          <div className="space-y-3 text-xs">
+          <div className="space-y-3.5 text-xs">
             <div>
               <label
                 htmlFor="retrieval-mode-select"
-                className="mb-1 block text-[11px] font-medium text-slate-600 dark:text-slate-400"
+                className="mb-1 block text-[11px] font-medium text-zinc-500 dark:text-zinc-400"
               >
                 检索模式
               </label>
@@ -399,7 +399,7 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                     mode: e.target.value as RetrievalMode,
                   }))
                 }
-                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="w-full rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 font-mono text-xs font-medium text-zinc-800 focus:border-indigo-500 focus:outline-none dark:border-zinc-800 dark:bg-[#09090B] dark:text-zinc-100"
               >
                 {RETRIEVAL_MODES.map((m) => (
                   <option key={m.value} value={m.value}>
@@ -407,7 +407,7 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                   </option>
                 ))}
               </select>
-              <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-[10.5px] text-zinc-500 dark:text-zinc-400">
                 {RETRIEVAL_MODES.find((m) => m.value === config.mode)?.desc}
               </p>
             </div>
@@ -415,8 +415,8 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
             {/* Top-K */}
             <div>
               <div className="flex justify-between text-[11px]">
-                <span className="text-slate-600 dark:text-slate-400">Top-K 召回数</span>
-                <span className="font-mono font-semibold text-indigo-600 dark:text-indigo-400">
+                <span className="text-zinc-600 dark:text-zinc-400">Top-K 召回数</span>
+                <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100">
                   {config.top_k}
                 </span>
               </div>
@@ -429,15 +429,15 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                 onChange={(e) =>
                   setConfig((prev) => ({ ...prev, top_k: Number(e.target.value) }))
                 }
-                className="mt-1 w-full accent-indigo-600"
+                className="mt-1.5 w-full"
               />
             </div>
 
             {/* RRF Weights */}
             <div>
               <div className="flex justify-between text-[11px]">
-                <span className="text-slate-600 dark:text-slate-400">BM25 / Vector 权重</span>
-                <span className="font-mono font-semibold text-indigo-600 dark:text-indigo-400">
+                <span className="text-zinc-600 dark:text-zinc-400">BM25 / Vector 权重</span>
+                <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100">
                   {config.bm25_weight.toFixed(2)} / {config.vector_weight.toFixed(2)}
                 </span>
               </div>
@@ -455,15 +455,15 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                     vector_weight: Number((1 - w).toFixed(2)),
                   }));
                 }}
-                className="mt-1 w-full accent-indigo-600"
+                className="mt-1.5 w-full"
               />
             </div>
 
             {/* RRF k */}
             <div>
               <div className="flex justify-between text-[11px]">
-                <span className="text-slate-600 dark:text-slate-400">RRF 平滑常数 k</span>
-                <span className="font-mono font-semibold text-indigo-600 dark:text-indigo-400">
+                <span className="text-zinc-600 dark:text-zinc-400">RRF 平滑常数 k</span>
+                <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100">
                   {config.rrf_k}
                 </span>
               </div>
@@ -476,14 +476,14 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                 onChange={(e) =>
                   setConfig((prev) => ({ ...prev, rrf_k: Number(e.target.value) }))
                 }
-                className="mt-1 w-full accent-indigo-600"
+                className="mt-1.5 w-full"
               />
             </div>
 
             {/* Min Rerank Score (Refusal Threshold) */}
             <div>
               <div className="flex justify-between text-[11px]">
-                <span className="text-slate-600 dark:text-slate-400">拒答阈值 min_rerank</span>
+                <span className="text-zinc-600 dark:text-zinc-400">拒答阈值 min_rerank</span>
                 <span className="font-mono font-semibold text-rose-600 dark:text-rose-400">
                   {config.min_rerank_score.toFixed(2)}
                 </span>
@@ -500,31 +500,31 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                     min_rerank_score: Number(e.target.value),
                   }))
                 }
-                className="mt-1 w-full accent-rose-500"
+                className="mt-1.5 w-full"
               />
             </div>
           </div>
         </section>
 
         {/* Document Scope Filter */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
-          <div className="mb-2 flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-slate-100">
-              <Filter className="h-3.5 w-3.5 text-indigo-500" />
+        <section className="rounded-lg border border-zinc-200/90 bg-white p-3.5 dark:border-zinc-800/90 dark:bg-[#111113]">
+          <div className="mb-2.5 flex items-center justify-between">
+            <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
+              <Filter className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
               文档范围过滤
             </span>
             {config.doc_ids && config.doc_ids.length > 0 && (
               <button
                 type="button"
                 onClick={() => setConfig((prev) => ({ ...prev, doc_ids: null }))}
-                className="text-[11px] text-indigo-600 hover:underline dark:text-indigo-400"
+                className="font-mono text-[11px] text-indigo-600 hover:underline dark:text-indigo-400"
               >
                 全部 ({docs.length})
               </button>
             )}
           </div>
           {docs.length === 0 ? (
-            <p className="text-[11px] text-slate-400">暂无文档，请先在知识库页上传</p>
+            <p className="text-[11px] text-zinc-400">暂无文档，请先在知识库页上传</p>
           ) : (
             <div className="max-h-40 space-y-1 overflow-y-auto">
               {docs.map((doc) => {
@@ -532,23 +532,23 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                 return (
                   <label
                     key={doc.id}
-                    className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2 py-1.5 text-[11px] transition-colors ${
+                    className={`flex cursor-pointer items-center gap-2 rounded-md border px-2 py-1.5 text-[11px] transition-colors ${
                       checked
-                        ? "border-indigo-400 bg-indigo-50/70 dark:border-indigo-500/50 dark:bg-indigo-950/30"
-                        : "border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/50"
+                        ? "border-indigo-500/40 bg-indigo-500/5 dark:bg-indigo-500/10"
+                        : "border-transparent hover:bg-zinc-50 dark:hover:bg-zinc-900"
                     }`}
                   >
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggleDocFilter(doc.id)}
-                      className="rounded accent-indigo-600"
+                      className="rounded border-zinc-300 accent-indigo-600"
                     />
-                    <FileText className="h-3 w-3 shrink-0 text-slate-400" />
-                    <span className="truncate flex-1 text-slate-700 dark:text-slate-300">
+                    <FileText className="h-3 w-3 shrink-0 text-zinc-400" />
+                    <span className="truncate flex-1 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">
                       {doc.name}
                     </span>
-                    <span className="font-mono text-[10px] text-slate-400">
+                    <span className="font-mono text-[10px] text-zinc-400">
                       {doc.chunk_count}
                     </span>
                   </label>
@@ -560,18 +560,18 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
       </aside>
 
       {/* Center Column: Streaming Chat */}
-      <main className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
+      <main className="flex min-h-0 flex-col overflow-hidden rounded-lg border border-zinc-200/90 bg-white dark:border-zinc-800/90 dark:bg-[#111113]">
         {/* Chat Sub-header */}
-        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2.5 dark:border-slate-800">
+        <div className="flex items-center justify-between border-b border-zinc-200/80 px-4 py-2.5 dark:border-zinc-800/80">
           <div className="flex items-center gap-2 text-xs">
-            <span className="font-semibold text-slate-900 dark:text-slate-100">
+            <span className="font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
               Hybrid RAG 流式问答
             </span>
-            <span className="rounded-md bg-indigo-500/10 px-2 py-0.5 font-mono text-[11px] text-indigo-700 dark:text-indigo-300">
+            <span className="rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-[10.5px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
               {config.mode}
             </span>
             {config.doc_ids && config.doc_ids.length > 0 && (
-              <span className="rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] text-amber-700 dark:text-amber-300">
+              <span className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10.5px] text-amber-700 dark:text-amber-300">
                 已限定 {config.doc_ids.length} 份文档
               </span>
             )}
@@ -580,7 +580,7 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
             type="button"
             onClick={handleClear}
             disabled={streaming || messages.length === 0}
-            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-slate-500 hover:bg-slate-100 hover:text-rose-600 disabled:opacity-40 dark:text-slate-400 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11.5px] text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-rose-600 disabled:opacity-35 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-rose-400"
           >
             <Trash2 className="h-3.5 w-3.5" />
             清空会话
@@ -588,18 +588,18 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+        <div className="flex-1 overflow-y-auto p-5 space-y-5">
           {messages.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center py-12">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500/20 to-violet-500/20 text-indigo-600 dark:text-indigo-400">
-                <Bot className="h-6 w-6" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+                <Bot className="h-5 w-5" />
               </div>
-              <h2 className="mt-3 text-base font-bold text-slate-900 dark:text-white">
+              <h2 className="mt-3.5 text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
                 开始体验企业级 Hybrid RAG 问答
               </h2>
-              <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+              <p className="mt-1.5 max-w-md text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
                 点击左侧任意示例问题，或输入技术故障码 / 架构问题。回答中的{" "}
-                <code className="rounded bg-indigo-500/15 px-1 font-mono text-indigo-600 dark:text-indigo-300">
+                <code className="rounded border border-indigo-500/25 bg-indigo-500/10 px-1 py-0.5 font-mono text-[11px] text-indigo-700 dark:text-indigo-300">
                   [1][2]
                 </code>{" "}
                 引用胶囊可点击高亮原文，右侧 X 光面板将同步透视检索全链路。
@@ -623,33 +623,33 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                   className={`flex gap-3 ${isUser ? "justify-end" : "justify-start"}`}
                 >
                   {!isUser && (
-                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white">
-                      <Bot className="h-4 w-4" />
+                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 text-indigo-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-indigo-400">
+                      <Bot className="h-3.5 w-3.5" />
                     </div>
                   )}
 
                   <div
-                    className={`max-w-[88%] rounded-2xl px-4 py-3 ${
+                    className={`max-w-[88%] rounded-lg px-4 py-3 ${
                       isUser
-                        ? "bg-indigo-600 text-white"
+                        ? "border border-zinc-800 bg-zinc-900 text-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
                         : msg.refused
-                          ? "border border-rose-200 bg-rose-50/60 dark:border-rose-500/30 dark:bg-rose-950/20"
-                          : "border border-slate-200 bg-slate-50/80 dark:border-slate-800 dark:bg-slate-950/60"
+                          ? "border border-rose-500/30 bg-rose-500/5 dark:bg-rose-950/15"
+                          : "border border-zinc-200/90 bg-zinc-50/50 dark:border-zinc-800/90 dark:bg-[#09090B]/60"
                     }`}
                   >
                     {isUser ? (
-                      <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
+                      <p className="text-[13.5px] leading-relaxed whitespace-pre-wrap">{msg.content}</p>
                     ) : (
                       <>
                         {msg.refused && (
                           <div
                             data-testid="message-refusal-badge"
-                            className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-rose-700 dark:text-rose-300"
+                            className="mb-2.5 inline-flex items-center gap-1.5 rounded border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-700 dark:text-rose-300"
                           >
                             <AlertOctagon className="h-3.5 w-3.5" />
                             低置信度拒答 · 已拦截潜在幻觉
                             {msg.refusalReason && (
-                              <span className="font-mono opacity-75">({msg.refusalReason})</span>
+                              <span className="font-mono opacity-80">({msg.refusalReason})</span>
                             )}
                           </div>
                         )}
@@ -669,16 +669,16 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                             }}
                           />
                         ) : (
-                          <div className="flex items-center gap-2 text-xs text-slate-400">
-                            <span className="h-2 w-2 animate-bounce rounded-full bg-indigo-500" />
+                          <div className="flex items-center gap-2 text-xs text-zinc-400">
+                            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-indigo-500" />
                             正在检索与生成回答…
                           </div>
                         )}
 
                         {/* Quick Citation Pills */}
                         {msg.citations.length > 0 && (
-                          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-slate-200/70 pt-2 dark:border-slate-800">
-                            <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                          <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-zinc-200/80 pt-2.5 dark:border-zinc-800/80">
+                            <span className="text-[10.5px] font-medium text-zinc-500 dark:text-zinc-400">
                               引用来源:
                             </span>
                             {msg.citations.map((c) => {
@@ -699,16 +699,18 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                                           },
                                     );
                                   }}
-                                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] transition-colors ${
+                                  className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[11px] transition-colors ${
                                     active
-                                      ? "border-indigo-500 bg-indigo-600 text-white"
-                                      : "border-slate-200 bg-white text-slate-700 hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                                      ? "border-indigo-600 bg-indigo-600 text-white"
+                                      : "border-zinc-200 bg-white text-zinc-700 hover:border-indigo-500/40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-indigo-400/40"
                                   }`}
                                 >
-                                  <span className="font-mono font-bold">
+                                  <span className="font-mono font-semibold">
                                     [{c.citation_index}]
                                   </span>
-                                  <span className="max-w-[140px] truncate">{c.doc_name}</span>
+                                  <span className="max-w-[150px] truncate font-mono text-[10.5px]">
+                                    {c.doc_name}
+                                  </span>
                                 </button>
                               );
                             })}
@@ -725,7 +727,7 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
 
                         {/* Metrics Footer */}
                         {!msg.streaming && (msg.ttftMs != null || msg.totalMs != null || msg.trace) && (
-                          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-2 text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/70 pt-2 text-[10.5px] text-zinc-500 dark:border-zinc-800/80 dark:text-zinc-400">
                             <div className="flex flex-wrap items-center gap-2.5 font-mono">
                               {msg.ttftMs != null && (
                                 <span className="inline-flex items-center gap-1">
@@ -735,7 +737,7 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                               )}
                               {msg.totalMs != null && (
                                 <span className="inline-flex items-center gap-1">
-                                  <Clock className="h-3 w-3 text-indigo-500" />
+                                  <Clock className="h-3 w-3 text-zinc-400" />
                                   总计 {msg.totalMs.toFixed(0)}ms
                                 </span>
                               )}
@@ -746,7 +748,7 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                                 </span>
                               )}
                               {msg.modelUsed && (
-                                <span className="rounded bg-slate-200/70 px-1.5 py-0.5 text-[10px] dark:bg-slate-800">
+                                <span className="rounded border border-zinc-200/80 bg-zinc-100/70 px-1.5 py-0.5 text-[10px] dark:border-zinc-800 dark:bg-zinc-900">
                                   {msg.modelUsed}
                                 </span>
                               )}
@@ -758,8 +760,8 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                                 onClick={() => setSelectedMessageId(msg.id)}
                                 className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium transition-colors ${
                                   activeMessage?.id === msg.id
-                                    ? "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300"
-                                    : "hover:bg-slate-200/70 dark:hover:bg-slate-800"
+                                    ? "bg-indigo-500/10 text-indigo-700 dark:text-indigo-300"
+                                    : "hover:bg-zinc-200/60 dark:hover:bg-zinc-800"
                                 }`}
                               >
                                 <Eye className="h-3 w-3" />
@@ -773,8 +775,8 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                   </div>
 
                   {isUser && (
-                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                      <User className="h-4 w-4" />
+                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-zinc-200 bg-zinc-100 text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                      <User className="h-3.5 w-3.5" />
                     </div>
                   )}
                 </div>
@@ -786,9 +788,9 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
 
         {/* Error Alert */}
         {error && (
-          <div className="mx-4 mb-2 flex items-center gap-2 rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs text-rose-800 dark:border-rose-500/40 dark:bg-rose-950/40 dark:text-rose-200">
+          <div className="mx-4 mb-2 flex items-center gap-2 rounded-md border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-700 dark:text-rose-300">
             <AlertCircle className="h-4 w-4 shrink-0" />
-            <span className="flex-1">{error}</span>
+            <span className="flex-1 font-mono text-[11.5px]">{error}</span>
             <button
               type="button"
               onClick={() => setError(null)}
@@ -800,7 +802,7 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
         )}
 
         {/* Composer */}
-        <div className="border-t border-slate-200 p-3 dark:border-slate-800">
+        <div className="border-t border-zinc-200/80 bg-zinc-50/50 p-3 dark:border-zinc-800/80 dark:bg-[#09090B]/50">
           <div className="flex items-end gap-2">
             <textarea
               rows={2}
@@ -813,13 +815,13 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                 }
               }}
               placeholder="输入技术问题、错误码或寄存器地址…（Ctrl/⌘ + Enter 发送）"
-              className="flex-1 resize-none rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:bg-slate-950"
+              className="flex-1 resize-none rounded-md border border-zinc-200 bg-white px-3 py-2 text-[13px] text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500/30 dark:border-zinc-800 dark:bg-[#111113] dark:text-zinc-100"
             />
             {streaming ? (
               <button
                 type="button"
                 onClick={handleStop}
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-rose-600 px-4 text-xs font-semibold text-white hover:bg-rose-500"
+                className="inline-flex h-9 items-center gap-1.5 rounded-md bg-rose-600 px-3.5 text-xs font-medium text-white transition-colors hover:bg-rose-500"
               >
                 <Square className="h-3.5 w-3.5 fill-current" />
                 停止
@@ -829,7 +831,7 @@ export const ChatWorkbench: React.FC<ChatWorkbenchProps> = ({
                 type="button"
                 onClick={() => handleSend()}
                 disabled={!input.trim()}
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-indigo-600 px-4 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-40"
+                className="inline-flex h-9 items-center gap-1.5 rounded-md bg-indigo-600 px-4 text-xs font-medium text-white transition-colors hover:bg-indigo-500 disabled:opacity-40"
               >
                 <Send className="h-3.5 w-3.5" />
                 发送

@@ -67,51 +67,53 @@ const ChunkBoundaryVisualizer: React.FC<ChunkListViewerProps> = ({
   return (
     <div
       data-testid="chunk-boundary-visualizer"
-      className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900/80"
+      className="flex h-full flex-col overflow-hidden rounded-lg border border-zinc-200/90 bg-white dark:border-zinc-800/90 dark:bg-[#111113]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/80 px-4 py-3 dark:border-zinc-800/80">
         <div>
           <div className="flex items-center gap-2">
-            <Scissors className="h-4 w-4 text-indigo-500" />
-            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">{title}</h3>
+            <Scissors className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+            <h3 className="text-[13px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+              {title}
+            </h3>
           </div>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>
+          <p className="mt-0.5 text-[11.5px] text-zinc-500 dark:text-zinc-400">{subtitle}</p>
         </div>
-        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-          <span className="rounded-md bg-indigo-500/10 px-2 py-0.5 text-indigo-700 dark:text-indigo-300">
+        <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10.5px]">
+          <span className="rounded border border-indigo-500/25 bg-indigo-500/10 px-2 py-0.5 text-indigo-700 dark:text-indigo-300">
             共 {chunks.length} 个分块
           </span>
-          <span className="rounded-md bg-slate-100 px-2 py-0.5 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+          <span className="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
             size={chunkSize}
           </span>
-          <span className="rounded-md bg-amber-500/15 px-2 py-0.5 text-amber-700 dark:text-amber-300">
+          <span className="rounded border border-amber-500/25 bg-amber-500/10 px-2 py-0.5 text-amber-700 dark:text-amber-300">
             overlap={chunkOverlap}
           </span>
         </div>
       </div>
 
       {/* Legend */}
-      <div className="flex items-center gap-4 border-b border-slate-100 bg-slate-50/70 px-4 py-1.5 text-[11px] text-slate-500 dark:border-slate-800/80 dark:bg-slate-950/40 dark:text-slate-400">
+      <div className="flex items-center gap-4 border-b border-zinc-100 bg-zinc-50/70 px-4 py-1.5 text-[11px] text-zinc-500 dark:border-zinc-800/70 dark:bg-[#09090B]/60 dark:text-zinc-400">
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-4 rounded bg-amber-300/70 dark:bg-amber-400/35" />
-          重叠窗口前缀 (overlap_prefix_len)
+          <span className="inline-block h-2.5 w-4 rounded-sm bg-amber-300/60 dark:bg-amber-400/30" />
+          重叠窗口前缀 (<code className="font-mono text-[10px]">overlap_prefix_len</code>)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-4 rounded border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900" />
+          <span className="inline-block h-2.5 w-4 rounded-sm border border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900" />
           当前块独立正文
         </span>
       </div>
 
       <div className="flex-1 overflow-y-auto p-4 space-y-3">
         {loading ? (
-          <div className="flex items-center justify-center py-12 text-xs text-slate-400">
+          <div className="flex items-center justify-center py-14 text-xs text-zinc-400">
             <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
             正在解析与切分预览…
           </div>
         ) : chunks.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-12 text-center text-xs text-slate-400">
-            <Layers className="h-8 w-8 opacity-40" />
-            <p className="mt-2">选择左侧文档查看分块，或上传/粘贴文本预览切分边界</p>
+          <div className="flex flex-col items-center justify-center py-16 text-center text-xs text-zinc-400">
+            <Layers className="h-7 w-7 opacity-40" />
+            <p className="mt-2.5">选择左侧文档查看分块，或上传/粘贴文本预览切分边界</p>
           </div>
         ) : (
           chunks.map((chunk) => {
@@ -137,15 +139,15 @@ const ChunkBoundaryVisualizer: React.FC<ChunkListViewerProps> = ({
               <article
                 key={chunk.id || `${chunk.doc_id}-${chunk.chunk_index}`}
                 data-testid={`chunk-card-${chunk.chunk_index}`}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-xs dark:border-slate-800 dark:bg-slate-950/50"
+                className="rounded-md border border-zinc-200/80 bg-zinc-50/40 p-3 text-xs dark:border-zinc-800/90 dark:bg-[#09090B]/60"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/70 dark:border-slate-800">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-zinc-200/70 dark:border-zinc-800/80">
                   <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                    <span className="rounded-md bg-slate-900 px-1.5 py-0.5 font-mono text-[11px] font-bold text-white dark:bg-indigo-600">
+                    <span className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-[10.5px] font-semibold text-white dark:bg-zinc-100 dark:text-zinc-950">
                       Chunk #{chunk.chunk_index}
                     </span>
                     {chunk.heading_path && (
-                      <span className="inline-flex items-center gap-1 rounded bg-indigo-500/10 px-1.5 py-0.5 text-[11px] font-medium text-indigo-700 dark:text-indigo-300">
+                      <span className="inline-flex items-center gap-1 rounded border border-indigo-500/20 bg-indigo-500/10 px-1.5 py-0.5 text-[10.5px] font-medium text-indigo-700 dark:text-indigo-300">
                         <BookOpen className="h-3 w-3 shrink-0" />
                         {chunk.heading_path}
                       </span>
@@ -153,29 +155,29 @@ const ChunkBoundaryVisualizer: React.FC<ChunkListViewerProps> = ({
                     {overlapLen > 0 && (
                       <span
                         data-testid={`overlap-badge-${chunk.chunk_index}`}
-                        className="rounded bg-amber-400/25 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-800 dark:text-amber-300"
+                        className="rounded border border-amber-500/25 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-amber-700 dark:text-amber-300"
                       >
                         重叠区 {overlapLen} 字
                       </span>
                     )}
                   </div>
 
-                  <div className="flex items-center gap-1.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
                     {locBadges.map((b) => (
                       <span
                         key={b}
-                        className="rounded bg-slate-200/70 px-1.5 py-0.5 dark:bg-slate-800"
+                        className="rounded border border-zinc-200/80 bg-white px-1.5 py-0.5 dark:border-zinc-800 dark:bg-zinc-900"
                       >
                         {b}
                       </span>
                     ))}
-                    <span>{chunk.text.length} 字</span>
+                    <span className="text-zinc-400">{chunk.text.length} 字</span>
                   </div>
                 </div>
 
-                <div className="mt-2 whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-slate-700 dark:text-slate-300">
+                <div className="mt-2.5 whitespace-pre-wrap font-mono text-[11.5px] leading-relaxed text-zinc-700 dark:text-zinc-300">
                   {overlapLen > 0 && (
-                    <span className="rounded bg-amber-300/60 px-0.5 text-slate-950 dark:bg-amber-400/25 dark:text-amber-200">
+                    <span className="rounded-sm bg-amber-300/55 px-0.5 text-zinc-950 dark:bg-amber-400/25 dark:text-amber-200">
                       {overlapText}
                     </span>
                   )}
@@ -374,18 +376,18 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
   const presetCount = docs.filter((d) => d.is_preset).length;
 
   return (
-    <div className="mx-auto max-w-[1600px] p-4 space-y-4">
+    <div className="mx-auto max-w-[1600px] px-5 py-4 space-y-4">
       {/* Top Action Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-zinc-200/90 bg-white px-4 py-3 dark:border-zinc-800/90 dark:bg-[#111113]">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
-            <Database className="h-5 w-5" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 text-indigo-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-indigo-400">
+            <Database className="h-4 w-4" />
           </div>
           <div>
-            <h1 className="text-sm font-bold text-slate-900 dark:text-white">
+            <h1 className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
               知识库管理与结构感知切分预览
             </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
               共 {docs.length} 份文档（预置 {presetCount} 份 / 自定义{" "}
               {Math.max(0, docs.length - presetCount)} 份）· {totalChunks} 个分块
             </p>
@@ -396,7 +398,7 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
           <button
             type="button"
             onClick={() => onRefresh()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             刷新列表
@@ -406,7 +408,7 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
             onClick={handleResetDemo}
             disabled={resetting}
             data-testid="reset-demo-btn"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100 disabled:opacity-50 dark:border-amber-500/40 dark:bg-amber-950/40 dark:text-amber-200 dark:hover:bg-amber-950/70"
+            className="inline-flex items-center gap-1.5 rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-800 transition-colors hover:bg-amber-500/15 disabled:opacity-50 dark:text-amber-300 dark:hover:bg-amber-500/20"
           >
             <RotateCcw className={`h-3.5 w-3.5 ${resetting ? "animate-spin" : ""}`} />
             {resetting ? "重置中…" : "重置演示环境"}
@@ -416,16 +418,16 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
 
       {/* Feedback Banners */}
       {error && (
-        <div className="flex items-center gap-2 rounded-xl border border-rose-300 bg-rose-50 px-4 py-2.5 text-xs text-rose-800 dark:border-rose-500/40 dark:bg-rose-950/40 dark:text-rose-200">
+        <div className="flex items-center gap-2 rounded-md border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-700 dark:text-rose-300">
           <AlertCircle className="h-4 w-4 shrink-0" />
-          <span className="flex-1">{error}</span>
+          <span className="flex-1 font-mono text-[11.5px]">{error}</span>
           <button type="button" onClick={() => setError(null)} className="underline">
             关闭
           </button>
         </div>
       )}
       {statusMsg && (
-        <div className="flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-xs text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-950/40 dark:text-emerald-200">
+        <div className="flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-700 dark:text-emerald-300">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span className="flex-1">{statusMsg}</span>
           <button type="button" onClick={() => setStatusMsg(null)} className="underline">
@@ -435,24 +437,24 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
       )}
 
       {/* Main 2-column Grid */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[440px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[430px_minmax(0,1fr)]">
         {/* Left Column: Uploader + Document List */}
         <div className="space-y-4">
           {/* Upload & Chunking Config Card */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
+          <section className="rounded-lg border border-zinc-200/90 bg-white p-4 dark:border-zinc-800/90 dark:bg-[#111113]">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-slate-100">
-                <UploadCloud className="h-4 w-4 text-indigo-500" />
+              <h2 className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
+                <UploadCloud className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
                 文档摄入与上传前切分预览
               </h2>
-              <div className="flex rounded-lg bg-slate-100 p-0.5 text-[11px] dark:bg-slate-800">
+              <div className="flex rounded-md border border-zinc-200/80 bg-zinc-100/70 p-0.5 text-[11px] dark:border-zinc-800 dark:bg-zinc-900">
                 <button
                   type="button"
                   onClick={() => setInputMode("file")}
-                  className={`rounded-md px-2 py-0.5 font-medium ${
+                  className={`rounded px-2 py-0.5 font-medium transition-colors ${
                     inputMode === "file"
-                      ? "bg-white text-indigo-700 shadow-sm dark:bg-slate-900 dark:text-indigo-300"
-                      : "text-slate-500 dark:text-slate-400"
+                      ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-zinc-100"
+                      : "text-zinc-500 dark:text-zinc-400"
                   }`}
                 >
                   文件拖拽
@@ -460,10 +462,10 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
                 <button
                   type="button"
                   onClick={() => setInputMode("paste")}
-                  className={`rounded-md px-2 py-0.5 font-medium ${
+                  className={`rounded px-2 py-0.5 font-medium transition-colors ${
                     inputMode === "paste"
-                      ? "bg-white text-indigo-700 shadow-sm dark:bg-slate-900 dark:text-indigo-300"
-                      : "text-slate-500 dark:text-slate-400"
+                      ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-zinc-100"
+                      : "text-zinc-500 dark:text-zinc-400"
                   }`}
                 >
                   粘贴文本
@@ -485,10 +487,10 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
                   if (f) handleSelectFile(f);
                 }}
                 onClick={() => fileInputRef.current?.click()}
-                className={`cursor-pointer rounded-xl border-2 border-dashed p-5 text-center transition-colors ${
+                className={`cursor-pointer rounded-md border border-dashed p-5 text-center transition-colors ${
                   dragActive
-                    ? "border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/30"
-                    : "border-slate-300 bg-slate-50/70 hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-950/50"
+                    ? "border-indigo-500 bg-indigo-500/5"
+                    : "border-zinc-300 bg-zinc-50/70 hover:border-indigo-400 dark:border-zinc-700 dark:bg-[#09090B]/60"
                 }`}
               >
                 <input
@@ -501,22 +503,22 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
                     if (f) handleSelectFile(f);
                   }}
                 />
-                <UploadCloud className="mx-auto h-7 w-7 text-indigo-500" />
+                <UploadCloud className="mx-auto h-6 w-6 text-zinc-400" />
                 {selectedFile ? (
                   <div className="mt-2">
-                    <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                    <p className="font-mono text-xs font-medium text-zinc-900 dark:text-zinc-100">
                       {selectedFile.name}
                     </p>
-                    <p className="mt-0.5 font-mono text-[11px] text-slate-500">
+                    <p className="mt-0.5 font-mono text-[10.5px] text-zinc-500">
                       {formatBytes(selectedFile.size)}
                     </p>
                   </div>
                 ) : (
                   <div className="mt-2">
-                    <p className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <p className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
                       拖拽文件到此处，或点击选择文件
                     </p>
-                    <p className="mt-1 font-mono text-[10px] text-slate-400">
+                    <p className="mt-1 font-mono text-[10px] text-zinc-400">
                       支持 .pdf / .md / .txt / .py / .ts / .c / .h / .go / .rs
                     </p>
                   </div>
@@ -529,24 +531,24 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
                   value={pasteFilename}
                   onChange={(e) => setPasteFilename(e.target.value)}
                   placeholder="文件名（如 runbook.md）"
-                  className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="w-full rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 font-mono text-xs text-zinc-900 focus:border-indigo-500 focus:outline-none dark:border-zinc-800 dark:bg-[#09090B] dark:text-zinc-100"
                 />
                 <textarea
                   rows={4}
                   value={pasteContent}
                   onChange={(e) => setPasteContent(e.target.value)}
                   placeholder="粘贴 Markdown / 代码 / 技术文档内容，实时预览结构感知切分边界…"
-                  className="w-full resize-none rounded-lg border border-slate-300 bg-white p-2.5 font-mono text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="w-full resize-none rounded-md border border-zinc-200 bg-white p-2.5 font-mono text-xs text-zinc-900 focus:border-indigo-500 focus:outline-none dark:border-zinc-800 dark:bg-[#09090B] dark:text-zinc-100"
                 />
               </div>
             )}
 
             {/* Chunk Sliders */}
-            <div className="mt-3 grid grid-cols-2 gap-3 text-xs">
+            <div className="mt-3.5 grid grid-cols-2 gap-3 text-xs">
               <div>
                 <div className="flex justify-between text-[11px]">
-                  <span className="text-slate-600 dark:text-slate-400">分块大小 chunk_size</span>
-                  <span className="font-mono font-semibold text-indigo-600 dark:text-indigo-400">
+                  <span className="text-zinc-600 dark:text-zinc-400">分块大小 chunk_size</span>
+                  <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100">
                     {chunkSize}
                   </span>
                 </div>
@@ -557,12 +559,12 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
                   step={50}
                   value={chunkSize}
                   onChange={(e) => setChunkSize(Number(e.target.value))}
-                  className="mt-1 w-full accent-indigo-600"
+                  className="mt-1.5 w-full"
                 />
               </div>
               <div>
                 <div className="flex justify-between text-[11px]">
-                  <span className="text-slate-600 dark:text-slate-400">重叠窗口 overlap</span>
+                  <span className="text-zinc-600 dark:text-zinc-400">重叠窗口 overlap</span>
                   <span className="font-mono font-semibold text-amber-600 dark:text-amber-400">
                     {chunkOverlap}
                   </span>
@@ -574,17 +576,17 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
                   step={10}
                   value={chunkOverlap}
                   onChange={(e) => setChunkOverlap(Number(e.target.value))}
-                  className="mt-1 w-full accent-amber-500"
+                  className="mt-1.5 w-full"
                 />
               </div>
             </div>
 
-            <div className="mt-3 flex items-center gap-2">
+            <div className="mt-3.5 flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleRunPreview}
                 disabled={loadingPreview}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-indigo-300 bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-50 dark:border-indigo-500/40 dark:bg-indigo-950/40 dark:text-indigo-300"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
               >
                 <Eye className="h-3.5 w-3.5" />
                 {loadingPreview ? "切分预览中…" : "预览切分边界"}
@@ -593,7 +595,7 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
                 type="button"
                 onClick={handleUpload}
                 disabled={uploading}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-indigo-500 disabled:opacity-50"
               >
                 <UploadCloud className="h-3.5 w-3.5" />
                 {uploading ? "入库中…" : "确认上传入库"}
@@ -602,18 +604,18 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
           </section>
 
           {/* Document Inventory */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
-            <h2 className="mb-3 flex items-center justify-between text-xs font-bold text-slate-900 dark:text-slate-100">
+          <section className="rounded-lg border border-zinc-200/90 bg-white p-4 dark:border-zinc-800/90 dark:bg-[#111113]">
+            <h2 className="mb-3 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
               <span>已入库文档列表 ({docs.length})</span>
               {demoStatus?.public_demo_mode && (
-                <span className="font-mono text-[10px] font-normal text-slate-500">
+                <span className="font-mono text-[10px] font-normal normal-case text-zinc-500">
                   上限 {demoStatus.current_custom_docs}/{demoStatus.max_custom_docs} 自定义
                 </span>
               )}
             </h2>
 
             {docs.length === 0 ? (
-              <p className="py-8 text-center text-xs text-slate-400">暂无文档</p>
+              <p className="py-8 text-center text-xs text-zinc-400">暂无文档</p>
             ) : (
               <div className="max-h-[420px] space-y-2 overflow-y-auto pr-1">
                 {docs.map((doc) => {
@@ -626,34 +628,34 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
                     <div
                       key={doc.id}
                       data-testid={`doc-row-${doc.id}`}
-                      className={`group rounded-xl border p-3 transition-colors ${
+                      className={`group rounded-md border p-3 transition-colors ${
                         isSelected
-                          ? "border-indigo-500 bg-indigo-50/60 dark:border-indigo-400 dark:bg-indigo-950/30"
-                          : "border-slate-200 bg-slate-50/60 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-950/40 dark:hover:border-slate-700"
+                          ? "border-indigo-500/60 bg-indigo-500/5 dark:border-indigo-400/60 dark:bg-indigo-500/10"
+                          : "border-zinc-200/80 bg-zinc-50/40 hover:border-zinc-300 dark:border-zinc-800/90 dark:bg-[#09090B]/50 dark:hover:border-zinc-700"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <button
                           type="button"
                           onClick={() => handleInspectDoc(doc)}
-                          className="flex min-w-0 flex-1 items-start gap-2 text-left"
+                          className="flex min-w-0 flex-1 items-start gap-2.5 text-left"
                         >
                           {[".py", ".ts", ".tsx", ".js", ".c", ".h", ".go", ".rs"].includes(
                             doc.file_type,
                           ) ? (
-                            <FileCode2 className="mt-0.5 h-4 w-4 shrink-0 text-violet-500" />
+                            <FileCode2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-500" />
                           ) : (
-                            <FileText className="mt-0.5 h-4 w-4 shrink-0 text-indigo-500" />
+                            <FileText className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400" />
                           )}
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="truncate text-xs font-semibold text-slate-900 dark:text-slate-100">
+                              <span className="truncate font-mono text-xs font-medium text-zinc-900 dark:text-zinc-100">
                                 {doc.name}
                               </span>
                               {doc.is_preset && (
                                 <span
                                   data-testid={`preset-badge-${doc.id}`}
-                                  className="inline-flex items-center gap-0.5 rounded-full bg-indigo-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-700 dark:text-indigo-300"
+                                  className="inline-flex items-center gap-0.5 rounded border border-indigo-500/25 bg-indigo-500/10 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700 dark:text-indigo-300"
                                 >
                                   预置知识库
                                 </span>
@@ -661,16 +663,18 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
                               {readonlyLocked && (
                                 <span
                                   title="公网演示模式下预置文档只读"
-                                  className="inline-flex items-center gap-0.5 rounded-full bg-slate-200 px-1.5 py-0.5 text-[10px] text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+                                  className="inline-flex items-center gap-0.5 rounded border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 text-[10px] text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
                                 >
                                   <Lock className="h-2.5 w-2.5" />
                                   只读
                                 </span>
                               )}
                             </div>
-                            <div className="mt-1 flex flex-wrap items-center gap-2 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                            <div className="mt-1 flex flex-wrap items-center gap-2 font-mono text-[10.5px] text-zinc-500 dark:text-zinc-400">
                               <span>{doc.chunk_count} chunks</span>
+                              <span className="text-zinc-300 dark:text-zinc-700">·</span>
                               <span>{formatBytes(doc.size_bytes)}</span>
+                              <span className="text-zinc-300 dark:text-zinc-700">·</span>
                               <span>
                                 {doc.chunk_size}/{doc.chunk_overlap}
                               </span>
@@ -684,7 +688,7 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
                           onClick={() => handleDeleteDoc(doc)}
                           title={readonlyLocked ? "预置知识库在演示模式下不可删除" : "删除文档"}
                           aria-label={`删除 ${doc.name}`}
-                          className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-35 dark:hover:bg-rose-950/40"
+                          className="rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-rose-500/10 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-30 dark:hover:text-rose-400"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -698,7 +702,7 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({
         </div>
 
         {/* Right Column: Chunk Boundary Visualizer */}
-        <div className="min-h-[560px]">
+        <div className="min-h-[580px]">
           {viewerMode === "preview" && previewResult ? (
             <ChunkBoundaryVisualizer
               title={`上传前切分预览 · ${previewResult.filename}`}

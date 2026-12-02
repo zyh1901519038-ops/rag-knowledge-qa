@@ -79,7 +79,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen bg-[#FAFAFA] text-zinc-900 dark:bg-[#09090B] dark:text-zinc-100">
       <Navbar
         activeTab={activeTab}
         onSelectTab={setActiveTab}
@@ -97,7 +97,7 @@ export default function App() {
         onOpenByok={() => setByokModalOpen(true)}
       />
 
-      <div className="min-h-[calc(100vh-56px)]">
+      <div className="min-h-[calc(100vh-52px)]">
         {activeTab === "chat" && (
           <ChatWorkbench
             docs={docs}

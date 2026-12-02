@@ -33,7 +33,7 @@ export function highlightMatchedTerms(
       return (
         <mark
           key={idx}
-          className="rounded bg-amber-300/70 px-0.5 text-slate-950 dark:bg-amber-400/30 dark:text-amber-200 font-medium"
+          className="rounded-sm bg-amber-300/60 px-0.5 font-medium text-zinc-950 dark:bg-amber-400/25 dark:text-amber-200"
         >
           {part}
         </mark>
@@ -91,12 +91,12 @@ export const CitationText: React.FC<CitationTextProps> = ({
                 : `引用 [${idx}]`
             }
             onClick={() => onSelectCitation?.(idx)}
-            className={`mx-0.5 inline-flex items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-mono font-semibold align-baseline transition-colors ${
+            className={`mx-0.5 inline-flex items-center justify-center rounded px-1.5 py-0.5 text-[11px] font-mono font-medium align-baseline transition-colors ${
               isActive
-                ? "bg-indigo-600 text-white ring-2 ring-indigo-400/60"
+                ? "bg-indigo-600 text-white ring-1 ring-indigo-500"
                 : item
-                  ? "bg-indigo-500/15 text-indigo-700 hover:bg-indigo-500/25 dark:bg-indigo-400/20 dark:text-indigo-300 dark:hover:bg-indigo-400/35"
-                  : "bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+                  ? "border border-indigo-500/25 bg-indigo-500/10 text-indigo-700 hover:bg-indigo-500/20 dark:border-indigo-400/25 dark:bg-indigo-500/15 dark:text-indigo-300 dark:hover:bg-indigo-500/25"
+                  : "border border-zinc-200 bg-zinc-100 text-zinc-500 dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-400"
             }`}
           >
             [{idx}]
@@ -108,7 +108,7 @@ export const CitationText: React.FC<CitationTextProps> = ({
         return (
           <code
             key={key}
-            className="rounded bg-slate-200/80 px-1 py-0.5 font-mono text-[0.85em] text-indigo-700 dark:bg-slate-800 dark:text-indigo-300"
+            className="rounded border border-zinc-200/80 bg-zinc-100/80 px-1 py-0.5 font-mono text-[0.85em] text-zinc-800 dark:border-zinc-800 dark:bg-zinc-800/80 dark:text-indigo-300"
           >
             {seg.slice(1, -1)}
           </code>
@@ -117,7 +117,7 @@ export const CitationText: React.FC<CitationTextProps> = ({
 
       if (seg.startsWith("**") && seg.endsWith("**") && seg.length > 4) {
         return (
-          <strong key={key} className="font-semibold text-slate-900 dark:text-white">
+          <strong key={key} className="font-semibold text-zinc-900 dark:text-zinc-100">
             {seg.slice(2, -2)}
           </strong>
         );
@@ -129,7 +129,7 @@ export const CitationText: React.FC<CitationTextProps> = ({
 
   const lines = content.split("\n");
   return (
-    <div className="space-y-1.5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 break-words">
+    <div className="space-y-1.5 text-[13.5px] leading-relaxed text-zinc-800 dark:text-zinc-200 break-words">
       {lines.map((line, idx) =>
         line.trim() === "" ? (
           <div key={idx} className="h-1" />
@@ -166,28 +166,28 @@ export const CitationDetailCard: React.FC<CitationDetailCardProps> = ({
   return (
     <div
       data-testid="citation-detail-card"
-      className="mt-3 rounded-xl border border-indigo-200 bg-indigo-50/60 p-3 text-xs dark:border-indigo-500/30 dark:bg-indigo-950/30"
+      className="mt-3 rounded-lg border border-indigo-500/30 bg-zinc-50/90 p-3 text-xs dark:border-indigo-500/30 dark:bg-[#09090B]/90"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-          <span className="inline-flex items-center rounded-full bg-indigo-600 px-2 py-0.5 font-mono text-[11px] font-semibold text-white">
+          <span className="inline-flex items-center rounded bg-indigo-600 px-1.5 py-0.5 font-mono text-[10.5px] font-medium text-white">
             [{citation.citation_index}]
           </span>
-          <span className="inline-flex items-center gap-1 font-semibold text-slate-900 dark:text-slate-100 truncate">
-            <FileText className="h-3.5 w-3.5 text-indigo-500 shrink-0" />
+          <span className="inline-flex items-center gap-1 font-mono text-[11.5px] font-medium text-zinc-900 dark:text-zinc-100 truncate">
+            <FileText className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
             {citation.doc_name}
           </span>
           {citation.heading_path && (
-            <span className="inline-flex items-center gap-1 rounded bg-white/80 px-1.5 py-0.5 text-slate-600 dark:bg-slate-900/70 dark:text-slate-300">
-              <BookOpen className="h-3 w-3 text-slate-400 shrink-0" />
+            <span className="inline-flex items-center gap-1 rounded border border-zinc-200/80 bg-white px-1.5 py-0.5 text-[11px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+              <BookOpen className="h-3 w-3 text-zinc-400 shrink-0" />
               {citation.heading_path}
             </span>
           )}
-          <span className="inline-flex items-center gap-0.5 rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[11px] text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-            <Hash className="h-3 w-3" />
+          <span className="inline-flex items-center gap-0.5 rounded border border-zinc-200/80 bg-white px-1.5 py-0.5 font-mono text-[10.5px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+            <Hash className="h-2.5 w-2.5" />
             {locationParts.join(" · ")}
           </span>
-          <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+          <span className="rounded border border-emerald-500/25 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10.5px] font-medium text-emerald-700 dark:text-emerald-400">
             Score {citation.score.toFixed(3)}
           </span>
         </div>
@@ -196,7 +196,7 @@ export const CitationDetailCard: React.FC<CitationDetailCardProps> = ({
             type="button"
             onClick={onClose}
             aria-label="关闭引用预览"
-            className="rounded p-1 text-slate-400 hover:bg-slate-200/60 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="rounded-md p-1 text-zinc-400 transition-colors hover:bg-zinc-200/60 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -205,11 +205,11 @@ export const CitationDetailCard: React.FC<CitationDetailCardProps> = ({
 
       {citation.matched_terms.length > 0 && (
         <div className="mt-2 flex flex-wrap items-center gap-1">
-          <span className="text-[11px] text-slate-500 dark:text-slate-400">命中词：</span>
+          <span className="text-[10.5px] text-zinc-500 dark:text-zinc-400">命中词:</span>
           {citation.matched_terms.map((term, i) => (
             <span
               key={`${term}-${i}`}
-              className="rounded bg-amber-300/60 px-1.5 py-0.5 font-mono text-[11px] text-slate-900 dark:bg-amber-400/20 dark:text-amber-200"
+              className="rounded border border-amber-500/25 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10.5px] text-amber-800 dark:text-amber-300"
             >
               {term}
             </span>
@@ -217,7 +217,7 @@ export const CitationDetailCard: React.FC<CitationDetailCardProps> = ({
         </div>
       )}
 
-      <div className="mt-2 max-h-48 overflow-y-auto rounded-lg border border-slate-200/80 bg-white/90 p-2.5 font-mono text-xs leading-relaxed text-slate-700 whitespace-pre-wrap dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-300">
+      <div className="mt-2 max-h-48 overflow-y-auto rounded-md border border-zinc-200/80 bg-white p-2.5 font-mono text-[11.5px] leading-relaxed text-zinc-700 whitespace-pre-wrap dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-300">
         {highlightMatchedTerms(citation.text, citation.matched_terms)}
       </div>
     </div>

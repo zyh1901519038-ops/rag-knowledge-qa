@@ -43,54 +43,54 @@ export const Navbar: React.FC<NavbarProps> = ({
     if (hasByok) {
       return {
         label: "BYOK",
-        cls: "border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+        cls: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
         dot: "bg-emerald-500",
       };
     }
     if (demoStatus?.llm_mode === "budget_fallback") {
       return {
         label: "Offline (预算降级)",
-        cls: "border-amber-500/40 bg-amber-500/15 text-amber-700 dark:text-amber-300",
+        cls: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400",
         dot: "bg-amber-500",
       };
     }
     if (demoStatus?.llm_mode === "configured" || health?.llm_configured) {
       return {
         label: "DeepSeek / API",
-        cls: "border-indigo-500/40 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300",
+        cls: "border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300",
         dot: "bg-indigo-500",
       };
     }
     return {
       label: "Offline 离线合成",
-      cls: "border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300",
-      dot: "bg-slate-400",
+      cls: "border-zinc-200 bg-zinc-100/80 text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400",
+      dot: "bg-zinc-400 dark:bg-zinc-500",
     };
   })();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/90">
-      <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-3 px-4">
+    <header className="sticky top-0 z-30 border-b border-zinc-200/90 bg-white/85 backdrop-blur-md dark:border-zinc-800/90 dark:bg-[#09090B]/85">
+      <div className="mx-auto flex h-[52px] max-w-[1600px] items-center justify-between gap-4 px-5">
         {/* Brand */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm">
-            <Layers className="h-4 w-4" />
+          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950">
+            <Layers className="h-3.5 w-3.5" />
           </div>
-          <div className="leading-tight">
-            <div className="flex items-center gap-1.5 text-sm font-bold tracking-tight text-slate-900 dark:text-white">
-              <span>Hybrid RAG Workbench</span>
-              <span className="hidden sm:inline rounded bg-indigo-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-indigo-600 dark:text-indigo-400">
-                v{health?.version ?? "2.0"}
-              </span>
-            </div>
-            <div className="hidden md:block text-[11px] text-slate-500 dark:text-slate-400">
-              BM25 + Vector · RRF · Rerank X-Ray
-            </div>
+          <div className="flex items-center gap-2">
+            <span className="text-[13px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+              Hybrid RAG Workbench
+            </span>
+            <span className="hidden sm:inline-flex items-center rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+              v{health?.version ?? "2.0"}
+            </span>
           </div>
         </div>
 
         {/* 3 Main Tabs */}
-        <nav aria-label="主工作台导航" className="flex items-center gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-900">
+        <nav
+          aria-label="主工作台导航"
+          className="flex items-center gap-0.5 rounded-lg border border-zinc-200/80 bg-zinc-100/70 p-0.5 dark:border-zinc-800/80 dark:bg-zinc-900/80"
+        >
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -101,13 +101,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSelectTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition-all ${
                   active
-                    ? "bg-white text-indigo-700 shadow-sm dark:bg-slate-800 dark:text-indigo-300"
-                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                    ? "bg-white text-zinc-900 shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-zinc-200/80 dark:bg-zinc-800 dark:text-zinc-100 dark:ring-zinc-700/80"
+                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
                 }`}
               >
-                <Icon className="h-3.5 w-3.5" />
+                <Icon
+                  className={`h-3.5 w-3.5 ${
+                    active ? "text-indigo-600 dark:text-indigo-400" : "opacity-75"
+                  }`}
+                />
                 <span>{tab.label}</span>
               </button>
             );
@@ -118,7 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center gap-2 shrink-0">
           {health && (
             <span
-              className="hidden xl:inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
+              className="hidden xl:inline-flex items-center gap-1.5 rounded-md border border-zinc-200/90 bg-zinc-50/80 px-2 py-1 font-mono text-[11px] text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400"
               title={`Embed: ${health.embed_model} | Rerank: ${health.reranker_model}`}
             >
               <span
@@ -130,9 +134,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             </span>
           )}
 
+          {demoStatus?.public_demo_mode && (
+            <span className="hidden md:inline-flex items-center gap-1 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-indigo-700 dark:text-indigo-300">
+              Public Demo
+            </span>
+          )}
+
           <span
             data-testid="llm-mode-badge"
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${modeInfo.cls}`}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${modeInfo.cls}`}
           >
             <span className={`h-1.5 w-1.5 rounded-full ${modeInfo.dot}`} />
             {modeInfo.label}
@@ -141,10 +151,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenByok}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex h-7 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors ${
               hasByok
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300"
-                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-400"
+                : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
             }`}
             title="配置 BYOK 自定义 LLM API Key"
           >
@@ -156,9 +166,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === "dark" ? "切换到浅色主题" : "切换到深色主题"}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-zinc-200 bg-white text-zinc-500 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
           >
-            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
           </button>
         </div>
       </div>

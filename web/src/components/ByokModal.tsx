@@ -57,22 +57,25 @@ export const ByokModal: React.FC<ByokModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="byok-modal-title"
     >
-      <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
-              <KeyRound className="h-4 w-4" />
+      <div className="w-full max-w-lg rounded-lg border border-zinc-200 bg-white shadow-lg dark:border-zinc-800 dark:bg-[#111113]">
+        <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-3.5 dark:border-zinc-800">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-7 w-7 items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 text-indigo-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-indigo-400">
+              <KeyRound className="h-3.5 w-3.5" />
             </div>
             <div>
-              <h2 id="byok-modal-title" className="text-sm font-semibold text-slate-900 dark:text-white">
+              <h2
+                id="byok-modal-title"
+                className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100"
+              >
                 BYOK 自定义大模型配置
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
                 Bring Your Own Key · 透传 OpenAI 兼容 API
               </p>
             </div>
@@ -81,26 +84,31 @@ export const ByokModal: React.FC<ByokModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="关闭弹窗"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4 p-5">
-          <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-950/30 dark:text-emerald-300">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
-            <div>
+          <div className="flex items-start gap-2 rounded-md border border-emerald-500/25 bg-emerald-500/5 p-3 text-xs text-emerald-800 dark:text-emerald-300">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+            <div className="leading-relaxed">
               密钥仅保存在当前页面内存中，刷新页面即清除。聊天请求通过{" "}
-              <code className="font-mono">X-LLM-API-Key</code> 请求头交给后端转发到所选模型服务。
+              <code className="rounded bg-emerald-500/10 px-1 py-0.5 font-mono text-[11px]">
+                X-LLM-API-Key
+              </code>{" "}
+              请求头交给后端转发到所选模型服务。
             </div>
           </div>
 
           <div>
             <div className="mb-1.5 flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-700 dark:text-slate-300">快速填充预设</span>
+              <span className="text-[11px] font-medium text-zinc-600 dark:text-zinc-400">
+                快速填充预设
+              </span>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {PRESETS.map((p) => (
                 <button
                   key={p.label}
@@ -109,7 +117,7 @@ export const ByokModal: React.FC<ByokModalProps> = ({
                     setBaseUrl(p.baseUrl);
                     setModel(p.model);
                   }}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-indigo-400 dark:hover:text-indigo-300"
+                  className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700 transition-colors hover:border-indigo-500/50 hover:text-indigo-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-indigo-400/50 dark:hover:text-indigo-300"
                 >
                   {p.label}
                 </button>
@@ -121,9 +129,9 @@ export const ByokModal: React.FC<ByokModalProps> = ({
             <div>
               <label
                 htmlFor="byok-api-key"
-                className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
               >
-                API Key (<code className="font-mono">X-LLM-API-Key</code>)
+                API Key (<code className="font-mono text-[11px]">X-LLM-API-Key</code>)
               </label>
               <input
                 id="byok-api-key"
@@ -132,16 +140,16 @@ export const ByokModal: React.FC<ByokModalProps> = ({
                 onChange={(e) => setApiKey(e.target.value)}
                 placeholder="sk-..."
                 autoComplete="off"
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="w-full rounded-md border border-zinc-200 bg-white px-3 py-2 font-mono text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500/30 dark:border-zinc-800 dark:bg-[#09090B] dark:text-zinc-100"
               />
             </div>
 
             <div>
               <label
                 htmlFor="byok-base-url"
-                className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
               >
-                Base URL (<code className="font-mono">X-LLM-BASE-URL</code>，可选)
+                Base URL (<code className="font-mono text-[11px]">X-LLM-BASE-URL</code>，可选)
               </label>
               <input
                 id="byok-base-url"
@@ -149,16 +157,16 @@ export const ByokModal: React.FC<ByokModalProps> = ({
                 value={baseUrl}
                 onChange={(e) => setBaseUrl(e.target.value)}
                 placeholder="https://api.deepseek.com/v1"
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="w-full rounded-md border border-zinc-200 bg-white px-3 py-2 font-mono text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500/30 dark:border-zinc-800 dark:bg-[#09090B] dark:text-zinc-100"
               />
             </div>
 
             <div>
               <label
                 htmlFor="byok-model"
-                className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
               >
-                Model Name (<code className="font-mono">X-LLM-MODEL</code>，可选)
+                Model Name (<code className="font-mono text-[11px]">X-LLM-MODEL</code>，可选)
               </label>
               <input
                 id="byok-model"
@@ -166,12 +174,12 @@ export const ByokModal: React.FC<ByokModalProps> = ({
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
                 placeholder="deepseek-chat"
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="w-full rounded-md border border-zinc-200 bg-white px-3 py-2 font-mono text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500/30 dark:border-zinc-800 dark:bg-[#09090B] dark:text-zinc-100"
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-between border-t border-slate-200 pt-4 dark:border-slate-800">
+          <div className="flex items-center justify-between border-t border-zinc-200 pt-4 dark:border-zinc-800">
             <button
               type="button"
               onClick={() => {
@@ -180,7 +188,7 @@ export const ByokModal: React.FC<ByokModalProps> = ({
                 setBaseUrl("");
                 setModel("");
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40"
+              className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-rose-600 transition-colors hover:bg-rose-500/10 dark:text-rose-400"
             >
               <Trash2 className="h-3.5 w-3.5" />
               清除密钥
@@ -189,13 +197,13 @@ export const ByokModal: React.FC<ByokModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-slate-300 px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="rounded-md border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 取消
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-indigo-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-indigo-500"
+                className="rounded-md bg-indigo-600 px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-indigo-500"
               >
                 保存配置
               </button>
