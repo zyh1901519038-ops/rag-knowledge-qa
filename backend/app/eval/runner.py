@@ -137,6 +137,12 @@ class EvalRunner:
             status="completed",
             dataset_size=len(cases),
             modes=modes,
+            embed_model=getattr(
+                getattr(self._retriever, "embedder", None), "model_name", "local_proj_384"
+            ),
+            reranker_model=getattr(
+                getattr(self._retriever, "reranker", None), "model_name", "heuristic_cross"
+            ),
             duration_ms=round(duration_ms, 3),
             metrics_by_mode=[
                 metrics.aggregate_strategy_metrics(

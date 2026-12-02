@@ -109,6 +109,7 @@ def _chunks(state, filename, content, doc_id, options):
 
 
 @router.get("/docs", response_model=list[DocumentRecord])
+@router.get("/documents", response_model=list[DocumentRecord], include_in_schema=False)
 def list_documents(request: Request):
     return request.app.state.storage.list_documents()
 

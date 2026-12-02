@@ -22,16 +22,16 @@ import type {
 } from "../types/api";
 
 // ---------------------------------------------------------------------------
-// Configuration & BYOK Session Storage (Never persisted to localStorage/server)
+// API configuration and in-memory BYOK credentials
 // ---------------------------------------------------------------------------
-
-const BYOK_STORAGE_KEY = "b2_hybrid_rag_byok_v1";
 
 export interface ByokConfig {
   apiKey: string;
   baseUrl: string;
   model: string;
 }
+
+let byokConfig: ByokConfig = { apiKey: "", baseUrl: "", model: "" };
 
 export function getApiBaseUrl(): string {
   const raw = import.meta.env.VITE_API_BASE_URL;
@@ -47,43 +47,19 @@ export function apiUrl(path: string): string {
 }
 
 export function loadByokConfig(): ByokConfig {
-  try {
-    const raw = window.sessionStorage.getItem(BYOK_STORAGE_KEY);
-    if (!raw) return { apiKey: "", baseUrl: "", model: "" };
-    const parsed = JSON.parse(raw) as Partial<ByokConfig>;
-    return {
-      apiKey: typeof parsed.apiKey === "string" ? parsed.apiKey : "",
-      baseUrl: typeof parsed.baseUrl === "string" ? parsed.baseUrl : "",
-      model: typeof parsed.model === "string" ? parsed.model : "",
-    };
-  } catch {
-    return { apiKey: "", baseUrl: "", model: "" };
-  }
+  return { ...byokConfig };
 }
 
 export function saveByokConfig(cfg: ByokConfig): void {
-  try {
-    const cleaned: ByokConfig = {
-      apiKey: cfg.apiKey.trim(),
-      baseUrl: cfg.baseUrl.trim(),
-      model: cfg.model.trim(),
-    };
-    if (!cleaned.apiKey && !cleaned.baseUrl && !cleaned.model) {
-      window.sessionStorage.removeItem(BYOK_STORAGE_KEY);
-    } else {
-      window.sessionStorage.setItem(BYOK_STORAGE_KEY, JSON.stringify(cleaned));
-    }
-  } catch {
-    // Ignore storage quota or SSR errors
-  }
+  byokConfig = {
+    apiKey: cfg.apiKey.trim(),
+    baseUrl: cfg.baseUrl.trim(),
+    model: cfg.model.trim(),
+  };
 }
 
 export function clearByokConfig(): void {
-  try {
-    window.sessionStorage.removeItem(BYOK_STORAGE_KEY);
-  } catch {
-    // Ignore
-  }
+  byokConfig = { apiKey: "", baseUrl: "", model: "" };
 }
 
 export function buildByokHeaders(cfg?: ByokConfig | ByokHeaders): Record<string, string> {

@@ -18,7 +18,6 @@ web/dist/
 
 # Data, SQLite & reports
 data/
-server/data/
 *.db
 *.db-wal
 *.db-shm

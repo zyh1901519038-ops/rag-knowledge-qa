@@ -1,11 +1,28 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   buildByokHeaders,
+  clearByokConfig,
   consumeSseStream,
+  loadByokConfig,
   parseSseFrame,
+  saveByokConfig,
   streamChat,
 } from "./client";
 import type { ChatSseEvent, RetrievalDebugTrace } from "../types/api";
+
+it("keeps BYOK credentials in memory and clears them on request", () => {
+  const setItem = vi.spyOn(Storage.prototype, "setItem");
+  try {
+    saveByokConfig({ apiKey: " fixture-key ", baseUrl: "", model: "" });
+    expect(loadByokConfig().apiKey).toBe("fixture-key");
+    expect(setItem).not.toHaveBeenCalled();
+    clearByokConfig();
+    expect(loadByokConfig().apiKey).toBe("");
+  } finally {
+    clearByokConfig();
+    setItem.mockRestore();
+  }
+});
 
 function makeStreamFromChunks(chunks: string[]): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();

@@ -1,4 +1,4 @@
-﻿# 统一用 LF：本项目要在 Linux 上跑（内核模块、shell 脚本），CRLF 会让脚本报 bad interpreter
+# 统一用 LF：本项目要在 Linux 上跑（内核模块、shell 脚本），CRLF 会让脚本报 bad interpreter
 * text=auto eol=lf
 *.sh        text eol=lf
 *.c         text eol=lf

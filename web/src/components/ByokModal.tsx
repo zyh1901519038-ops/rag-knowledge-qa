@@ -91,8 +91,8 @@ export const ByokModal: React.FC<ByokModalProps> = ({
           <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-950/30 dark:text-emerald-300">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
             <div>
-              安全承诺：密钥仅保存在当前浏览器标签页的 <code className="font-mono">sessionStorage</code> 中，仅通过请求头{" "}
-              <code className="font-mono">X-LLM-API-Key</code> 内存透传给后端，<strong>绝不落盘、绝不写入日志</strong>。
+              密钥仅保存在当前页面内存中，刷新页面即清除。聊天请求通过{" "}
+              <code className="font-mono">X-LLM-API-Key</code> 请求头交给后端转发到所选模型服务。
             </div>
           </div>
 

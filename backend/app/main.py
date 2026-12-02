@@ -58,16 +58,20 @@ def create_app(
                 embedder,
                 reranker,
             )
-        if storage is None and settings.public_demo_mode:
+        if storage is None:
             from app.ingestion.presets import seed_preset_documents
 
-            seed_preset_documents(application.state.storage, embedder)
+            seed_preset_documents(application.state.storage, application.state.embedder)
         yield
 
     application = FastAPI(
         title="Hybrid RAG API",
         version="2.0.0",
         lifespan=lifespan,
+        docs_url="/api/swagger",
+        swagger_ui_oauth2_redirect_url="/api/swagger/oauth2-redirect",
+        redoc_url="/api/redoc",
+        openapi_url="/api/openapi.json",
     )
     state = application.state
     state.settings = settings
@@ -127,7 +131,7 @@ def create_app(
             if candidate.is_file():
                 return FileResponse(candidate)
             index = root / "index.html"
-            if index.is_file() and (not path or not candidate.suffix):
+            if index.is_file():
                 return FileResponse(index)
         raise ApiError(404, "NOT_FOUND", "Page not found.")
 
