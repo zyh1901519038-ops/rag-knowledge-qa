@@ -1,5 +1,11 @@
 # Hybrid RAG 知识库与检索调试工作台
 
+[![CI](https://github.com/zyh1901519038-ops/rag-knowledge-qa/actions/workflows/ci.yml/badge.svg)](https://github.com/zyh1901519038-ops/rag-knowledge-qa/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Render_Online-46E3B7?logo=render&logoColor=white)](https://rag-knowledge-qa-nzvw.onrender.com)
+
+> **公网在线体验（免登录、免填 API Key）**：👉 **[https://rag-knowledge-qa-nzvw.onrender.com](https://rag-knowledge-qa-nzvw.onrender.com)**
+> *(预置 3 套技术文档，支持直接提问、点击引用高亮原文、展开 X 光检索透视面板与 4 策略 Eval 看板；免费托管实例休眠后首次打开约需 30 秒唤醒。)*
+
 面向技术文档的问答、检索调试和离线评测工作台。启动后可直接查询 RK3568 Linux 驱动排障、Coding Agent 运行时、微服务网关 SLA 三套预置资料。
 
 ## 界面预览
