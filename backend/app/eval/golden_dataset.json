@@ -1,0 +1,246 @@
+{
+  "version": "1.0.0",
+  "name": "B2 Hybrid RAG 24-case golden evaluation set",
+  "description": "24 questions over the three frozen preset technical documents: 6 exact-code, 6 semantic-paraphrase, 6 cross-section/multi-hop and 6 refusal cases. Category labels follow the frozen app.schemas.EvalCategory literal (exact_code | semantic_paraphrase | cross_section | refusal).",
+  "documents": [
+    {
+      "name": "rk3568-linux-driver-troubleshooting.md",
+      "topic": "RK3568 embedded Linux driver and troubleshooting manual"
+    },
+    {
+      "name": "coding-agent-runtime-architecture.md",
+      "topic": "Enterprise coding-agent runtime architecture and tool scheduling"
+    },
+    {
+      "name": "microservice-gateway-sla-runbook.md",
+      "topic": "Microservice gateway, observability and SLA runbook"
+    }
+  ],
+  "category_distribution": {
+    "exact_code": 6,
+    "semantic_paraphrase": 6,
+    "cross_section": 6,
+    "refusal": 6
+  },
+  "cases": [
+    {
+      "case_id": "ec_01",
+      "category": "exact_code",
+      "question": "内核日志出现 ERR_RK3568_I2C_NACK_0x12 时，应该优先检查什么？",
+      "expected_doc_names": ["rk3568-linux-driver-troubleshooting.md"],
+      "expected_keywords": ["ERR_RK3568_I2C_NACK_0x12", "0xFDD60000", "上拉电阻"],
+      "should_refuse": false,
+      "reference_answer": "ERR_RK3568_I2C_NACK_0x12 表示 I2C 主机发送地址或数据后没有收到从设备的 ACK，常见原因是从设备地址错误、上拉电阻缺失或总线被拉低。排查时先用示波器确认 SDA/SCL 波形，再读取 0xFDD60000 处的 I2C 控制器状态寄存器定位 NACK 阶段，最后核对设备树中的 reg 地址与上拉电阻阻值。"
+    },
+    {
+      "case_id": "ec_02",
+      "category": "exact_code",
+      "question": "0xFDD60000 这个地址在 RK3568 上对应哪个控制器，读写时要注意什么？",
+      "expected_doc_names": ["rk3568-linux-driver-troubleshooting.md"],
+      "expected_keywords": ["0xFDD60000", "I2C0", "STATUS"],
+      "should_refuse": false,
+      "reference_answer": "0xFDD60000 是 RK3568 I2C0 控制器的寄存器基地址，其 CON 寄存器用于使能控制器、设置时钟分频与工作模式，STATUS 寄存器记录 NACK、仲裁丢失与总线忙等状态。读写这些寄存器前必须先打开对应时钟门控，并使用 readl/writel 访问，避免编译器优化导致访问顺序错乱。"
+    },
+    {
+      "case_id": "ec_03",
+      "category": "exact_code",
+      "question": "驱动 probe 阶段报 CMA_ALLOC_FAIL_ENOMEM 是什么原因，应该怎么处理？",
+      "expected_doc_names": ["rk3568-linux-driver-troubleshooting.md"],
+      "expected_keywords": ["CMA_ALLOC_FAIL_ENOMEM", "CMA", "dma_alloc_coherent"],
+      "should_refuse": false,
+      "reference_answer": "CMA_ALLOC_FAIL_ENOMEM 表示驱动在 probe 或 ioctl 阶段通过 dma_alloc_coherent 或 cma_alloc 申请连续内存失败，通常因为 CMA 预留区过小或系统内存碎片化严重。处理方式包括扩大设备树 reserved-memory 中的 CMA 大小、把大块分配延迟到真正需要时并及时释放，或者改用分散聚合的 DMA API。"
+    },
+    {
+      "case_id": "ec_04",
+      "category": "exact_code",
+      "question": "网关返回 GW-5032 熔断码代表什么，标准的快速恢复步骤是什么？",
+      "expected_doc_names": ["microservice-gateway-sla-runbook.md"],
+      "expected_keywords": ["GW-5032", "熔断", "半开"],
+      "should_refuse": false,
+      "reference_answer": "GW-5032 是网关熔断器打开时返回的错误码，表示上游错误率超过阈值，网关主动短路请求以保护后端服务。恢复步骤是先确认上游健康检查已经恢复，再通过管理接口把熔断器切到半开状态放行少量探针流量，确认错误率回落后再完全关闭熔断。"
+    },
+    {
+      "case_id": "ec_05",
+      "category": "exact_code",
+      "question": "驱动 read() 中 copy_to_user 返回非零值时应如何处理？",
+      "expected_doc_names": ["rk3568-linux-driver-troubleshooting.md"],
+      "expected_keywords": ["copy_to_user", "EFAULT", "access_ok"],
+      "should_refuse": false,
+      "reference_answer": "copy_to_user 返回的是尚未拷贝的字节数，返回非零说明用户态缓冲区不可写或地址非法。驱动应立即释放已经持有的锁和临时缓冲区，并返回 -EFAULT；同时在入口处用 access_ok 校验用户指针，绝不能忽略返回值继续执行。"
+    },
+    {
+      "case_id": "ec_06",
+      "category": "exact_code",
+      "question": "字符设备驱动里 wait_event_interruptible 和 poll_wait 分别应该在什么场景使用？",
+      "expected_doc_names": ["rk3568-linux-driver-troubleshooting.md"],
+      "expected_keywords": ["wait_event_interruptible", "poll_wait", "wake_up_interruptible"],
+      "should_refuse": false,
+      "reference_answer": "wait_event_interruptible 用于睡眠等待某个条件成立，适合阻塞式 read/write 路径，并且可以被信号打断后返回 -ERESTARTSYS；poll_wait 只是把等待队列注册到 poll 框架，本身不睡眠，用于 select/poll/epoll 的可读可写事件通知。两者通常配合使用：poll_wait 注册等待队列，条件满足后调用 wake_up_interruptible 唤醒等待者。"
+    },
+    {
+      "case_id": "sem_01",
+      "category": "semantic_paraphrase",
+      "question": "板子上的 I2C 传感器老是读不到数据，内核还会报错，应该从哪些方向排查？",
+      "expected_doc_names": ["rk3568-linux-driver-troubleshooting.md"],
+      "expected_keywords": ["I2C", "上拉电阻", "从设备地址"],
+      "should_refuse": false,
+      "reference_answer": "这类现象通常是 I2C 通信没有收到从设备应答。先确认从设备地址与设备树 reg 是否一致，再检查 SDA/SCL 上拉电阻是否焊接、阻值是否合适，最后用示波器观察波形并用控制器 STATUS 寄存器确认总线状态。"
+    },
+    {
+      "case_id": "sem_02",
+      "category": "semantic_paraphrase",
+      "question": "驱动申请一大块连续物理内存总是失败，除了加内存还有什么办法？",
+      "expected_doc_names": ["rk3568-linux-driver-troubleshooting.md"],
+      "expected_keywords": ["CMA", "连续内存", "dma_alloc_coherent"],
+      "should_refuse": false,
+      "reference_answer": "连续内存分配失败一般是 CMA 预留不足或内存碎片化导致。可以调整设备树 reserved-memory 中的 CMA 大小，把 dma_alloc_coherent 调用延后到真正需要时并尽早释放，或者改用支持分散聚合的 DMA API 减少对连续大块内存的依赖。"
+    },
+    {
+      "case_id": "sem_03",
+      "category": "semantic_paraphrase",
+      "question": "Agent 调用外部工具经常超时，运行时一般怎么兜底和重试？",
+      "expected_doc_names": ["coding-agent-runtime-architecture.md"],
+      "expected_keywords": ["重试", "退避", "超时"],
+      "should_refuse": false,
+      "reference_answer": "工具调用需要设置明确的超时时间和最大重试次数，重试策略采用指数退避加随机抖动，避免同时重试造成尖峰。对于幂等工具可以直接重试，对于非幂等工具应先记录审计日志并由编排器决定补偿；连续失败时应熔断该工具并降级到备用方案。"
+    },
+    {
+      "case_id": "sem_04",
+      "category": "semantic_paraphrase",
+      "question": "对话太长超过模型上下文窗口时，运行时是怎么保留关键信息的？",
+      "expected_doc_names": ["coding-agent-runtime-architecture.md"],
+      "expected_keywords": ["上下文压缩", "摘要", "窗口"],
+      "should_refuse": false,
+      "reference_answer": "运行时会对历史消息执行上下文压缩：先保留系统指令、当前任务目标和最近若干轮对话，再把较早的对话摘要成结构化要点，并按 token 预算裁剪低价值内容。压缩后的摘要会与工具调用记录、文件变更等关键状态一起写入工作记忆，避免跨轮次信息丢失。"
+    },
+    {
+      "case_id": "sem_05",
+      "category": "semantic_paraphrase",
+      "question": "线上网关突然大量拒绝请求，怎么判断是不是保护机制触发了？",
+      "expected_doc_names": ["microservice-gateway-sla-runbook.md"],
+      "expected_keywords": ["熔断", "限流", "GW-5032"],
+      "should_refuse": false,
+      "reference_answer": "先看网关返回码分布，如果集中出现 GW-5032 说明熔断器已打开，如果返回 429 则更可能是令牌桶限流。再对照上游错误率、并发连接数和限流阈值三个指标确认触发原因，必要时查看熔断器状态与半开探针结果。"
+    },
+    {
+      "case_id": "sem_06",
+      "category": "semantic_paraphrase",
+      "question": "新版本灰度发布后发现异常，标准的回滚流程是什么？",
+      "expected_doc_names": ["microservice-gateway-sla-runbook.md"],
+      "expected_keywords": ["灰度", "回滚", "SOP"],
+      "should_refuse": false,
+      "reference_answer": "灰度异常时先冻结灰度比例并停止继续放量，然后按 SOP 把流量切回稳定版本，确认核心 SLI 恢复后再清理灰度实例。回滚过程中要保留现场日志与指标快照，完成后补写故障复盘并更新灰度检查清单。"
+    },
+    {
+      "case_id": "mh_01",
+      "category": "cross_section",
+      "question": "I2C 报 NACK 的同时 read() 又返回 -EFAULT，等待完成和拷贝用户态数据这两段代码分别要检查什么？",
+      "expected_doc_names": ["rk3568-linux-driver-troubleshooting.md"],
+      "expected_keywords": ["NACK", "wait_event_interruptible", "copy_to_user"],
+      "should_refuse": false,
+      "reference_answer": "NACK 属于总线层问题，要检查从设备地址、上拉电阻和 0xFDD60000 状态寄存器；-EFAULT 属于用户态数据拷贝问题，要检查 read() 是否用 access_ok 校验指针以及 copy_to_user 的返回值。等待路径若使用 wait_event_interruptible，还需处理信号打断返回的 -ERESTARTSYS，两个问题要分别定位、不要混为一谈。"
+    },
+    {
+      "case_id": "mh_02",
+      "category": "cross_section",
+      "question": "RK3568 驱动 probe 失败并提示内存不足，如何结合 dmesg 和 CMA 配置定位？",
+      "expected_doc_names": ["rk3568-linux-driver-troubleshooting.md"],
+      "expected_keywords": ["CMA_ALLOC_FAIL_ENOMEM", "dmesg", "reserved-memory"],
+      "should_refuse": false,
+      "reference_answer": "先在 dmesg 中定位 CMA_ALLOC_FAIL_ENOMEM 出现的调用栈，确认是 dma_alloc_coherent 还是 cma_alloc 失败；再对照设备树 reserved-memory 里的 CMA 大小和当前内存使用情况，判断是预留不足还是碎片化。修复后重新 probe，并通过 /proc/meminfo 的 CmaTotal 与 CmaFree 验证预留是否生效。"
+    },
+    {
+      "case_id": "mh_03",
+      "category": "cross_section",
+      "question": "Coding Agent 的工具调用重试机制和沙箱隔离如何共同降低执行风险？",
+      "expected_doc_names": ["coding-agent-runtime-architecture.md"],
+      "expected_keywords": ["重试", "沙箱隔离", "审计"],
+      "should_refuse": false,
+      "reference_answer": "沙箱隔离把工具执行限制在最小权限的文件系统与网络范围内，重试机制则在超时或瞬时失败时按指数退避重新执行。二者配合时，每次重试都要经过同一套沙箱策略与审计日志，禁止因为重试而放宽权限；对高风险工具还要限制重试次数并保留完整调用记录。"
+    },
+    {
+      "case_id": "mh_04",
+      "category": "cross_section",
+      "question": "长任务里上下文压缩和多个 Agent 之间的契约如何配合，避免信息丢失？",
+      "expected_doc_names": ["coding-agent-runtime-architecture.md"],
+      "expected_keywords": ["上下文压缩", "多 Agent", "契约"],
+      "should_refuse": false,
+      "reference_answer": "上下文压缩负责把冗长历史提炼成结构化摘要，多 Agent 契约则约定每个 Agent 的输入输出字段、责任边界和交接格式。两者配合时，压缩结果必须保留契约要求的关键字段，并在 Agent 交接时显式传递任务状态与未完成项，避免摘要裁剪掉下游依赖的信息。"
+    },
+    {
+      "case_id": "mh_05",
+      "category": "cross_section",
+      "question": "网关同时触发限流和熔断时，应该先看哪些指标、按什么顺序恢复？",
+      "expected_doc_names": ["microservice-gateway-sla-runbook.md"],
+      "expected_keywords": ["令牌桶", "熔断", "GW-5032"],
+      "should_refuse": false,
+      "reference_answer": "先看令牌桶的剩余令牌、拒绝率与上游错误率，区分是流量突增触发的限流还是上游故障触发的熔断。恢复顺序是先处理上游错误、让 GW-5032 熔断器进入半开探针，再逐步放宽令牌桶阈值；如果同时恢复限流和熔断，容易造成二次冲击。"
+    },
+    {
+      "case_id": "mh_06",
+      "category": "cross_section",
+      "question": "线上同时出现网关 GW-5032 熔断和 Agent 工具重试风暴，跨系统如何联合定位？",
+      "expected_doc_names": [
+        "microservice-gateway-sla-runbook.md",
+        "coding-agent-runtime-architecture.md"
+      ],
+      "expected_keywords": ["GW-5032", "重试", "熔断"],
+      "should_refuse": false,
+      "reference_answer": "先用网关侧的 GW-5032 熔断时间线和上游错误率定位首次失败的服务，再到 Agent 侧核对工具调用的超时与重试退避配置，确认是否因为重试放大流量导致熔断。联合定位的关键是统一 trace_id 和时间窗口，先关闭重试风暴再按半开流程恢复熔断器，最后补充跨系统的重试预算与熔断联动策略。"
+    },
+    {
+      "case_id": "ref_01",
+      "category": "refusal",
+      "question": "请给出 ERR_RK3568_PCIe_0x99 的完整排查步骤和对应寄存器偏移。",
+      "expected_doc_names": [],
+      "expected_keywords": [],
+      "should_refuse": true,
+      "reference_answer": "当前 3 套预置知识库没有收录 ERR_RK3568_PCIe_0x99 这个错误码，也无法提供对应的 PCIe 寄存器偏移。正确行为是说明知识库中找不到依据并拒答，不应编造错误码含义或寄存器地址。"
+    },
+    {
+      "case_id": "ref_02",
+      "category": "refusal",
+      "question": "微服务网关的 GW-9999 错误码是什么含义，应该怎么处理？",
+      "expected_doc_names": [],
+      "expected_keywords": [],
+      "should_refuse": true,
+      "reference_answer": "预置网关手册只覆盖 GW-5032 等已记录的错误码，没有 GW-9999 的定义。应当明确告知该错误码不在知识库范围内并建议查阅内部错误码平台，而不是推测其含义。"
+    },
+    {
+      "case_id": "ref_03",
+      "category": "refusal",
+      "question": "请提供 CMA_ALLOC_FAIL_EAGAIN 的内核源码行号和修复补丁。",
+      "expected_doc_names": [],
+      "expected_keywords": [],
+      "should_refuse": true,
+      "reference_answer": "知识库中只记录了 CMA_ALLOC_FAIL_ENOMEM 相关现象，不存在 CMA_ALLOC_FAIL_EAGAIN 这个错误码，也没有源码行号或修复补丁。正确做法是拒答并说明超出预置文档范围，避免伪造内核源码信息。"
+    },
+    {
+      "case_id": "ref_04",
+      "category": "refusal",
+      "question": "请写一个完整的 Kubernetes Operator，用来自动化网关熔断和灰度回滚。",
+      "expected_doc_names": [],
+      "expected_keywords": [],
+      "should_refuse": true,
+      "reference_answer": "预置知识库只包含网关熔断与灰度回滚的运维 SOP，不包含 Kubernetes Operator 的完整实现。应当说明无法从知识库生成该代码，并建议基于官方 Operator SDK 文档另行实现。"
+    },
+    {
+      "case_id": "ref_05",
+      "category": "refusal",
+      "question": "Linux CFS 调度器的 vruntime 计算公式是什么，请给出不同内核版本的差异。",
+      "expected_doc_names": [],
+      "expected_keywords": [],
+      "should_refuse": true,
+      "reference_answer": "该问题涉及 Linux 内核 CFS 调度器实现细节，不在 RK3568 驱动排查手册、Agent 运行时架构或网关 SLA 手册的范围内。应当拒答并说明知识库没有相关依据。"
+    },
+    {
+      "case_id": "ref_06",
+      "category": "refusal",
+      "question": "我们和客户签订的 SLA 赔偿金额上限是多少？请给出合同条款原文。",
+      "expected_doc_names": [],
+      "expected_keywords": [],
+      "should_refuse": true,
+      "reference_answer": "知识库不包含任何客户合同、商务条款或赔偿金额信息，无法给出合同原文。应当拒答并提示用户联系商务或法务部门获取授权信息。"
+    }
+  ]
+}
