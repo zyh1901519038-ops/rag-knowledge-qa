@@ -1,13 +1,3 @@
----
-title: Hybrid RAG Workbench
-emoji: 🔍
-colorFrom: indigo
-colorTo: cyan
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # Hybrid RAG 知识库与检索调试工作台
 
 面向技术文档的问答、检索调试和离线评测工作台。启动后可直接查询 RK3568 Linux 驱动排障、Coding Agent 运行时、微服务网关 SLA 三套预置资料。
