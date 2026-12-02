@@ -1,9 +1,32 @@
-node_modules/
-dist/
-server/data/
-*.log
+# Environment & secrets
 .env
 .env.local
+
+# Python / uv
+.venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Node / Web
+node_modules/
+dist/
+web/node_modules/
+web/dist/
+
+# Data, SQLite & reports
+data/
+server/data/
+*.db
+*.db-wal
+*.db-shm
+reports/
+
+# Logs & OS/IDE artifacts
+*.log
+srv.err
 .DS_Store
 .idea/
 .vscode/
